@@ -1,5 +1,5 @@
 -- Smart City Management System: 18 SQL practice queries.
--- Run each query separately in Supabase SQL Editor.
+-- Run each SELECT query separately in Supabase SQL Editor.
 
 -- 1. Residents with their districts (INNER JOIN)
 select r.first_name,r.last_name,r.email,d.district_name
@@ -41,13 +41,17 @@ from sensors s join sensor_readings sr using(sensor_id)
 group by s.sensor_type order by s.sensor_type;
 
 -- 8. Latest reading for every sensor (window function)
+-- Sensors without readings are retained, with NULL values for reading columns.
 select district_name,sensor_type,location_description,reading_value,unit,recorded_at
 from (
   select d.district_name,s.sensor_type,s.location_description,
          sr.reading_value,sr.unit,sr.recorded_at,
-         row_number() over(partition by s.sensor_id order by sr.recorded_at desc) as rn
+         row_number() over(
+           partition by s.sensor_id
+           order by sr.recorded_at desc nulls last
+         ) as rn
   from sensors s join districts d using(district_id)
-  join sensor_readings sr using(sensor_id)
+  left join sensor_readings sr using(sensor_id)
 ) x where rn=1;
 
 -- 9. Sensors that currently have no readings (NOT EXISTS)
@@ -109,17 +113,28 @@ from energy_consumption
 group by date_trunc('month',recorded_on)
 order by month;
 
--- DML examples (run separately; rollback preserves demo data)
+-- DML examples.
+-- Run each transaction separately. RETURNING displays affected rows;
+-- ROLLBACK restores the original sample data after each demonstration.
+
+-- UPDATE example
 begin;
-update service_requests set status='in_progress'
-where request_type='Traffic light' and status='submitted';
+update service_requests
+set status='in_progress'
+where request_type='Traffic light' and status='submitted'
+returning request_id,request_type,status;
 rollback;
 
+-- INSERT example
 begin;
 insert into districts(district_name,area_km2,population)
-values('Demo District',1.00,100);
+values('DML Demo District',1.00,100)
+returning *;
 rollback;
 
+-- DELETE example
 begin;
-delete from districts where district_name='Demo District';
+delete from service_requests
+where request_type='Traffic light' and status='submitted'
+returning request_id,request_type,status;
 rollback;
