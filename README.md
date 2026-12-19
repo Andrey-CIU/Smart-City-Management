@@ -31,8 +31,8 @@ documentation/
 1. Create a Supabase project.
 2. Open **SQL Editor**.
 3. Run `database/schema.sql`.
-4. Run `database/sample_data.sql`.
-5. Run individual statements from `database/queries.sql`.
+4. Run `database/sample_data.sql` once on the newly created, empty database. Do not rerun it on an already seeded database.
+5. Run individual SELECT or DML demonstration statements from `database/queries.sql`.
 
 The schema enables Row Level Security on all tables. No public policies are created by default; configure authenticated policies before exposing application data through client APIs.
 
