@@ -1,4 +1,7 @@
 -- Fictional demonstration data for Smart City Management System.
+-- Run once after schema.sql on a newly created, empty database.
+-- Re-running this seed script will conflict with existing UNIQUE values.
+
 insert into public.districts (district_name, area_km2, population) values
 ('Strovolos',25.00,70000),('Engomi',9.00,20000),('Lakatamia',30.00,40000);
 
