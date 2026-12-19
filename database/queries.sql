@@ -114,8 +114,6 @@ group by date_trunc('month',recorded_on)
 order by month;
 
 -- DML examples.
--- Run each transaction separately. RETURNING displays affected rows;
--- ROLLBACK restores the original sample data after each demonstration.
 
 -- UPDATE example
 begin;
