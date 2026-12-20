@@ -1,40 +1,44 @@
 # Smart City Management System
 
-A PostgreSQL database project for managing core municipal services in a smart city. The database is hosted on Supabase.
+**Cyprus International University  /  CMPE343  /  Group 11  /  Fall 2026–2027**
 
-## Modules
-- Districts and residents
-- Municipal departments and citizen service requests
-- IoT sensors and sensor readings
-- Smart waste bins and collection records
-- Traffic incidents
-- Public-building energy consumption
+City staff can use this PostgreSQL database to prioritize service requests, find sensors without readings, plan waste collection and compare energy use across districts. The demonstration runs on Supabase with 10 related tables and 51 fictional records.
 
-## Database
-- Platform: Supabase (PostgreSQL 17)
-- Project ref: `ccmywwdwcwafaoajozzi`
-- Schema: `public`
-- Tables: 10
+[Read the report (PDF)](CMPE343%20Term%20Project.pdf) | [Download the Word report](CMPE343%20Term%20Project.docx) | [Browse the queries and results](documentation/project_report.md)
 
-## Repository structure
-```
-database/
-  schema.sql
-  sample_data.sql
-  queries.sql
-documentation/
-  ER_Diagram.md
-  project_report.md
-```
+## Project team
 
-## Setup
-1. Create a Supabase project.
-2. Open **SQL Editor**.
-3. Run `database/schema.sql`.
-4. Run `database/sample_data.sql` once on the newly created, empty database. Do not rerun it on an already seeded database.
-5. Run individual SELECT or DML demonstration statements from `database/queries.sql`.
+| Project member | Contribution |
+| --- | --- |
+| Andrey Solovyev | Led the project and developed the PostgreSQL database in Supabase. |
+| Ayan Abilkhaiyr | Prepared the SQL queries and managed the sample data. |
+| Dovlet Umarov | Designed the database structure and the entity–relationship diagram. |
 
-The schema enables Row Level Security on all tables. No public policies are created by default; configure authenticated policies before exposing application data through client APIs.
+## Database design
 
-## Notes
-All names, contact details, and records in the sample dataset are fictional and intended for coursework demonstrations.
+The [Chen diagram](documentation/ER_Diagram.md) shows 10 entities, 12 relationships and the key attributes. [Open the vector PDF](documentation/Smart-City-Chen-ERD.pdf) to zoom in.
+
+[![Chen diagram of the Smart City database](documentation/Smart-City-Chen-ERD.svg)](documentation/Smart-City-Chen-ERD.pdf)
+
+## Run the project
+
+The project uses PostgreSQL 17 in Supabase, in the `public` schema. The hosted instance already contains the sample data. For an existing installation, start with step 3.
+
+1. In a new, empty Supabase project, open **SQL Editor** and run [schema.sql](database/schema.sql) once. This defines the tables, constraints and indexes and enables row level security.
+2. Run [sample_data.sql](database/sample_data.sql) once. It loads the tables in dependency order. A second run will conflict with unique values.
+3. Run each of the 18 numbered SELECT statements in [queries.sql](database/queries.sql) separately. Compare the results with [the query guide](documentation/project_report.md). Generated UUIDs vary between installations. Rows with equal sort keys may appear in a different order.
+4. To demonstrate data changes, run each example at the end of the queries file as a **complete block from BEGIN through ROLLBACK**. Each block displays the affected row and then undoes the change.
+
+The schema enables row level security on all ten tables and defines no public access policies. Use the project's SQL Editor for the coursework demonstration. The sample names, emails, phone numbers and operational measurements are fictional.
+
+## Report guide
+
+| Section | Pages |
+| --- | --- |
+| Team, objectives, scope and assumptions | 1–2 |
+| Chen diagrams and relationships | 3–4 |
+| Data definition language and constraints | 5–7 |
+| Sample inserts and transaction examples | 8–11 |
+| Selected fields from every inserted record | 12–13 |
+| Query objectives, SQL, result screenshots and interpretation | 14–22 |
+
