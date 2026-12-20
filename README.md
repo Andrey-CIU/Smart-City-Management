@@ -6,6 +6,8 @@ City staff can use this PostgreSQL database to prioritize service requests, find
 
 [Read the report (PDF)](CMPE343%20Term%20Project.pdf) | [Download the Word report](CMPE343%20Term%20Project.docx) | [Browse the queries and results](documentation/project_report.md)
 
+The sample covers Lefkoşa, Girne and Gazimağusa in Northern Cyprus. It includes a simulated air quality sensor at CIU in Haspolat. All figures and identities are fictional. Budgets and costs use Turkish lira (TRY).
+
 ## Project team
 
 | Project member | Contribution |

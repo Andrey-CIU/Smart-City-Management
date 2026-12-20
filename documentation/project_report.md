@@ -12,9 +12,9 @@
 
 ## 1. Introduction
 
-The database supports municipal staff responsible for service requests, environmental monitoring, waste collection, traffic incidents and energy use in public buildings. Six registered residents and three municipal departments appear in the fictional dataset. A resident's home district and the district of a reported issue may differ.
+The project models three districts in Northern Cyprus, Lefkoşa, Girne and Gazimağusa. The database supports municipal staff responsible for service requests, environmental monitoring, waste collection, traffic incidents and energy use in public buildings. Six registered residents and three municipal departments appear in the fictional dataset. A resident's home district and the district of a reported issue may differ.
 
-Population figures are district estimates. Profile counts measure registration in the sample. Each sensor type uses one unit in this sample. Costs share a common unspecified currency. The six energy records cover one month, so they support building comparisons without establishing a trend.
+District areas and population figures are fictional. Profile counts measure registration in the sample. Each sensor type uses one unit in this sample. Costs and budgets use Turkish lira (TRY). The sample rate is TRY 5 per kWh. The six energy records cover one month, so they support building comparisons without establishing a trend.
 
 ## 2. Database
 
@@ -38,7 +38,7 @@ Population figures are district estimates. Profile counts measure registration i
 
 ## 3. Management queries
 
-Each number matches the SQL script and the report. The page links lead to the corresponding result screenshots. Query 3 shows the rows returned by Supabase in a separate table viewer. The other screenshots come from the Supabase SQL Editor.
+Each number matches the SQL script and the report. The page links lead to the corresponding result screenshots.
 
 ### 3.1 Residents with Their Districts
 
@@ -139,7 +139,7 @@ WHERE population > (
 );
 ```
 
-[Result on page 16](../CMPE343%20Term%20Project.pdf#page=16)   Only Strovolos exceeds the mean of 43,333.33 people. Its recorded population is 70,000.
+[Result on page 16](../CMPE343%20Term%20Project.pdf#page=16)   Only Lefkoşa exceeds the mean of 100,000 people. Its recorded population is 129,000.
 
 ### 3.7 Average Sensor Reading by Sensor Type
 
@@ -175,7 +175,7 @@ FROM (
 ) x WHERE rn = 1;
 ```
 
-[Result on page 17](../CMPE343%20Term%20Project.pdf#page=17)   All six sensors appear. The latest air quality reading at Strovolos municipal park is 55.2 AQI.
+[Result on page 17](../CMPE343%20Term%20Project.pdf#page=17)   All six sensors appear. The latest air quality reading at the CIU campus in Haspolat is 55.2 AQI.
 
 ### 3.9 Sensors Without Readings
 
@@ -211,7 +211,7 @@ WHERE b.fill_level_percent >= 75
 ORDER BY b.fill_level_percent DESC;
 ```
 
-[Result on page 18](../CMPE343%20Term%20Project.pdf#page=18)   STR-001 is 92% full, ENG-001 is 85% full and LAK-001 is 76% full.
+[Result on page 18](../CMPE343%20Term%20Project.pdf#page=18)   LEF-001 is 92% full, GIR-001 is 85% full and GZM-001 is 76% full.
 
 ### 3.11 Waste Collection Cost and Weight by District
 
@@ -229,7 +229,7 @@ GROUP BY d.district_id, d.district_name
 ORDER BY total_cost DESC;
 ```
 
-[Result on page 19](../CMPE343%20Term%20Project.pdf#page=19)   Strovolos has the largest total weight (217.50 kg) and the highest collection cost (140.00).
+[Result on page 19](../CMPE343%20Term%20Project.pdf#page=19)   Lefkoşa has the largest total weight (217.50 kg) and the highest collection cost (TRY 1,400.00).
 
 ### 3.12 Traffic Incidents by Severity and District
 
@@ -246,7 +246,7 @@ GROUP BY d.district_name, ti.severity
 ORDER BY d.district_name, incident_count DESC;
 ```
 
-[Result on page 19](../CMPE343%20Term%20Project.pdf#page=19)   Each district has one incident. The only high-severity incident occurred in Strovolos.
+[Result on page 19](../CMPE343%20Term%20Project.pdf#page=19)   Each district has one incident. The only high-severity incident occurred in Lefkoşa.
 
 ### 3.13 Average Energy Consumption and Total Cost by District
 
@@ -263,7 +263,7 @@ GROUP BY d.district_id, d.district_name
 ORDER BY total_cost DESC;
 ```
 
-[Result on page 20](../CMPE343%20Term%20Project.pdf#page=20)   Strovolos has the highest average consumption (1,675.25 kWh) and total cost (837.63).
+[Result on page 20](../CMPE343%20Term%20Project.pdf#page=20)   Lefkoşa has the highest average consumption (1,675.25 kWh) and total cost (TRY 16,752.50).
 
 ### 3.14 Buildings Consuming More Than the Average
 
@@ -281,7 +281,7 @@ WHERE energy_kwh > (
 ORDER BY energy_kwh DESC;
 ```
 
-[Result on page 20](../CMPE343%20Term%20Project.pdf#page=20)   The Sports Centre, Public School and Health Centre each exceed the mean of 1,546.08 kWh.
+[Result on page 20](../CMPE343%20Term%20Project.pdf#page=20)   Lefkoşa Sports Hall, Girne School and Maraş Clinic each exceed the mean of 1,546.08 kWh.
 
 ### 3.15 Departments Handling More Than One Request
 
@@ -348,5 +348,5 @@ GROUP BY DATE_TRUNC('month', recorded_on)
 ORDER BY month;
 ```
 
-[Result on page 22](../CMPE343%20Term%20Project.pdf#page=22)   November 2026 totals 9,276.50 kWh at a cost of 2,319.13.
+[Result on page 22](../CMPE343%20Term%20Project.pdf#page=22)   November 2026 totals 9,276.50 kWh at a cost of TRY 46,382.50.
 
